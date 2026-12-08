@@ -180,42 +180,57 @@
                                         <label for="current_password" class="form-label small fw-bold text-dark">
                                             Password Saat Ini <span class="text-danger">*</span>
                                         </label>
-                                        <input 
-                                            type="password" 
-                                            name="current_password" 
-                                            id="current_password" 
-                                            class="form-control px-3 py-2" 
-                                            placeholder="Masukkan password saat ini"
-                                            required
-                                        >
+                                        <div class="input-group">
+                                            <input 
+                                                type="password" 
+                                                name="current_password" 
+                                                id="current_password" 
+                                                class="form-control px-3 py-2" 
+                                                placeholder="Masukkan password saat ini"
+                                                required
+                                            >
+                                            <button class="btn btn-outline-secondary border-start-0 toggle-password" type="button" data-target="current_password" aria-label="Tampilkan password" style="border-color: #dee2e6; background: #fff; color: #6c757d;">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label for="password" class="form-label small fw-bold text-dark">
                                             Password Baru <span class="text-danger">*</span>
                                         </label>
-                                        <input 
-                                            type="password" 
-                                            name="password" 
-                                            id="password" 
-                                            class="form-control px-3 py-2" 
-                                            placeholder="Minimal 6 karakter"
-                                            required
-                                        >
+                                        <div class="input-group">
+                                            <input 
+                                                type="password" 
+                                                name="password" 
+                                                id="password" 
+                                                class="form-control px-3 py-2" 
+                                                placeholder="Minimal 6 karakter"
+                                                required
+                                            >
+                                            <button class="btn btn-outline-secondary border-start-0 toggle-password" type="button" data-target="password" aria-label="Tampilkan password" style="border-color: #dee2e6; background: #fff; color: #6c757d;">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <label for="password_confirmation" class="form-label small fw-bold text-dark">
                                             Ulangi Password Baru <span class="text-danger">*</span>
                                         </label>
-                                        <input 
-                                            type="password" 
-                                            name="password_confirmation" 
-                                            id="password_confirmation" 
-                                            class="form-control px-3 py-2" 
-                                            placeholder="Konfirmasi password"
-                                            required
-                                        >
+                                        <div class="input-group">
+                                            <input 
+                                                type="password" 
+                                                name="password_confirmation" 
+                                                id="password_confirmation" 
+                                                class="form-control px-3 py-2" 
+                                                placeholder="Konfirmasi password"
+                                                required
+                                            >
+                                            <button class="btn btn-outline-secondary border-start-0 toggle-password" type="button" data-target="password_confirmation" aria-label="Tampilkan password" style="border-color: #dee2e6; background: #fff; color: #6c757d;">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
                                     </div>
 
                                     <div class="col-12 mt-3">
@@ -263,4 +278,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 @endpush
+
+@include('auth.partials.password-toggle-script')
 @endsection

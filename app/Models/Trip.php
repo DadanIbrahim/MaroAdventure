@@ -16,7 +16,18 @@ class Trip extends Model
         'price',
         'status',
         'description',
+        'itinerary',
+        'facilities_include',
+        'facilities_exclude',
+        'packing_list',
         'image',
+    ];
+
+    protected $casts = [
+        'itinerary' => 'array',
+        'facilities_include' => 'array',
+        'facilities_exclude' => 'array',
+        'packing_list' => 'array',
     ];
 
     public function mountain()

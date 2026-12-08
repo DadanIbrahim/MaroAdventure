@@ -108,27 +108,37 @@
                                 <!-- Password -->
                                 <div class="mb-3">
                                     <label for="password" class="form-label small fw-semibold text-secondary">Password</label>
-                                    <input 
-                                        type="password" 
-                                        name="password" 
-                                        id="password" 
-                                        class="form-control form-control-lg @error('password') is-invalid @enderror" 
-                                        placeholder="Minimal 8 karakter" 
-                                        required
-                                    >
+                                    <div class="input-group input-group-lg">
+                                        <input 
+                                            type="password" 
+                                            name="password" 
+                                            id="password" 
+                                            class="form-control @error('password') is-invalid @enderror" 
+                                            placeholder="Minimal 8 karakter" 
+                                            required
+                                        >
+                                        <button class="btn btn-outline-secondary border-start-0 toggle-password" type="button" data-target="password" aria-label="Tampilkan password" style="border-color: #dee2e6; background: #fff; color: #6c757d;">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <!-- Confirm Password -->
                                 <div class="mb-4">
                                     <label for="password_confirmation" class="form-label small fw-semibold text-secondary">Confirm Password</label>
-                                    <input 
-                                        type="password" 
-                                        name="password_confirmation" 
-                                        id="password_confirmation" 
-                                        class="form-control form-control-lg" 
-                                        placeholder="Ulangi kata sandi" 
-                                        required
-                                    >
+                                    <div class="input-group input-group-lg">
+                                        <input 
+                                            type="password" 
+                                            name="password_confirmation" 
+                                            id="password_confirmation" 
+                                            class="form-control" 
+                                            placeholder="Ulangi kata sandi" 
+                                            required
+                                        >
+                                        <button class="btn btn-outline-secondary border-start-0 toggle-password" type="button" data-target="password_confirmation" aria-label="Tampilkan password" style="border-color: #dee2e6; background: #fff; color: #6c757d;">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <!-- Submit Button -->
@@ -170,3 +180,5 @@
     </div>
 </div>
 @endsection
+
+@include('auth.partials.password-toggle-script')

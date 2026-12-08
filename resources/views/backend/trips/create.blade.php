@@ -57,8 +57,11 @@
                 <div class="col-12">
                     <label class="form-label">Foto Trip</label>
                     <input type="file" name="image" class="form-control" accept="image/*">
-                    <div class="form-text">Format didukung: JPG, PNG, JPEG. Ukuran maksimal 2MB.</div>
+                    <div class="form-text">Format didukung: JPG, PNG, JPEG, WebP. Ukuran maksimal 15MB.</div>
                 </div>
+
+                @include('backend.trips.partials.details-builder')
+
                 <div class="col-12 mt-4">
                     <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i> Simpan Data</button>
                     <button type="reset" class="btn btn-light">Reset</button>

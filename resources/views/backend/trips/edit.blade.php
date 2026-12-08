@@ -63,8 +63,11 @@
                         </div>
                     @endif
                     <input type="file" name="image" class="form-control" accept="image/*">
-                    <div class="form-text">Format didukung: JPG, PNG, JPEG. Ukuran maksimal 2MB. Biarkan kosong jika tidak mengubah foto.</div>
+                    <div class="form-text">Format didukung: JPG, PNG, JPEG, WebP. Ukuran maksimal 15MB. Biarkan kosong jika tidak mengubah foto.</div>
                 </div>
+
+                @include('backend.trips.partials.details-builder', ['trip' => $trip])
+
                 <div class="col-12 mt-4">
                     <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i> Update Data</button>
                 </div>

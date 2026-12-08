@@ -166,87 +166,98 @@
             </div>
 
             @php
+                $hasStructuredDetails = ! empty($trip->itinerary)
+                    || ! empty($trip->facilities_include)
+                    || ! empty($trip->facilities_exclude)
+                    || ! empty($trip->packing_list);
+
                 $hasCustomDetails = $trip->description && (
                     str_contains($trip->description, 'Fasilitas Termasuk') || 
                     str_contains($trip->description, 'Rincian & Aktivitas') || 
                     str_contains($trip->description, 'Rundown') ||
                     str_contains($trip->description, 'Include')
                 );
+
+                $defaultItinerary = [
+                    [
+                        'day_title' => 'Hari 1: Registrasi, Trekking, & Sunset Camp',
+                        'activities' => [
+                            ['time' => '07.30 - 08.30', 'title' => 'Meeting Point & Briefing', 'description' => 'Kumpul di Basecamp, pemeriksaan peralatan tim, safety briefing, dan doa bersama.'],
+                            ['time' => '08.30 - 12.30', 'title' => 'Trekking Awal (Basecamp - Pos 2)', 'description' => 'Memulai pendakian melewati hutan pinus dan jalur vegetasi asri. Istirahat singkat di setiap pos.'],
+                            ['time' => '12.30 - 13.30', 'title' => 'Istirahat Makan Siang', 'description' => 'Makan siang bersama dan rehidrasi di shelter peristirahatan pos bayangan.'],
+                            ['time' => '13.30 - 16.30', 'title' => 'Menuju Camp Area & Sunset Spot', 'description' => 'Tiba di camp ground, mendirikan tenda tim, bersantai menikmati kopi hangat dan pemandangan golden sunset.'],
+                            ['time' => '19.00 - 21.00', 'title' => 'Makan Malam Tim & Istirahat', 'description' => 'Makan malam menu hangat outdoor, sharing cerita santai, dan istirahat malam.'],
+                        ],
+                    ],
+                    [
+                        'day_title' => 'Hari 2: Golden Sunrise Puncak & Kembali ke Basecamp',
+                        'activities' => [
+                            ['time' => '05.00 - 06.30', 'title' => 'Golden Sunrise Summit', 'description' => 'Menikmati matahari terbit spektakuler di puncak tertinggi dan samudera awan.'],
+                            ['time' => '06.30 - 08.30', 'title' => 'Sarapan Pagi & Sesi Foto Dokumentasi', 'description' => 'Sarapan bergizi di camp dan dokumentasi foto kenangan bersama kelompok.'],
+                            ['time' => '08.30 - 09.30', 'title' => 'Packing & Operasi Bersih (Leave No Trace)', 'description' => 'Merapikan tenda dan membawa kembali seluruh sampah pendakian.'],
+                            ['time' => '09.30 - 13.30', 'title' => 'Trekking Turun Menuju Basecamp', 'description' => 'Tiba di basecamp awal, bersih-bersih, makan siang penutup, dan trip selesai dengan berkesan.'],
+                        ],
+                    ],
+                ];
+
+                $itineraryList = ! empty($trip->itinerary) ? $trip->itinerary : $defaultItinerary;
+
+                $includeList = ! empty($trip->facilities_include) ? $trip->facilities_include : [
+                    'Pemandu Gunung Resmi (Certified Guide APGI)',
+                    'Tiket Masuk & Simaksi Resmi Taman Nasional',
+                    'Tenda Dome Kapasitas 4 (isi 3 orang)',
+                    'Logistik Makanan Selama Pendakian & Cooking Set',
+                    'Asuransi Kecelakaan Petualangan Resmi',
+                    'P3K Standar & Protokol Evakuasi Darurat',
+                ];
+
+                $excludeList = ! empty($trip->facilities_exclude) ? $trip->facilities_exclude : [
+                    'Transportasi dari kota asal menuju Meeting Point',
+                    'Perlengkapan pribadi (Sleeping bag, jaket, sepatu)',
+                    'Porter pribadi pengangkut carrier individu',
+                    'Pengeluaran pribadi dan tips sukarela kru',
+                ];
+
+                $packingList = ! empty($trip->packing_list) ? $trip->packing_list : [
+                    'Sepatu / Sandal Gunung beralas grip',
+                    'Jaket Gunung (Windproof / Polar)',
+                    'Jas Hujan / Ponco & Pakaian Ganti',
+                    'Headlamp / Senter & Baterai Cadangan',
+                    'Obat-obatan pribadi / inhaler (jika asma)',
+                    'Botol Minum / Tumbler & Snack Pribadi',
+                ];
             @endphp
 
-            @if(!$hasCustomDetails)
+            @if($hasStructuredDetails || ! $hasCustomDetails)
             <!-- CARD 2: ITINERARY / RUNDOWN KEGIATAN -->
             <div class="detail-card">
                 <h4 class="fw-bold text-dark mb-1">Rundown Perjalanan (Itinerary)</h4>
                 <p class="text-muted small mb-4">Jadwal dapat disesuaikan secara situasional dengan kondisi cuaca di lapangan.</p>
 
-                <!-- Day 1 -->
-                <div class="mb-4">
-                    <h6 class="fw-bold text-primary mb-3">
-                        <i class="bi bi-calendar-check me-1"></i> Hari 1: Registrasi, Trekking, &amp; Sunset Camp
-                    </h6>
+                @foreach($itineraryList as $dayIndex => $day)
+                    <div class="{{ ! $loop->last ? 'mb-4' : '' }}">
+                        @if(! empty($day['day_title']))
+                            <h6 class="fw-bold text-primary mb-3">
+                                <i class="bi bi-calendar-check me-1"></i> {{ $day['day_title'] }}
+                            </h6>
+                        @endif
 
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">07.30 - 08.30 &bull; Meeting Point &amp; Briefing</strong>
-                        <span class="small text-muted">Kumpul di Basecamp, pemeriksaan peralatan tim, safety briefing, dan doa bersama.</span>
+                        @foreach($day['activities'] ?? [] as $activity)
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <strong class="text-dark d-block">
+                                    @if(! empty($activity['time']))
+                                        {{ $activity['time'] }} @if(! empty($activity['title'])) &bull; @endif
+                                    @endif
+                                    {{ $activity['title'] ?? '' }}
+                                </strong>
+                                @if(! empty($activity['description']))
+                                    <span class="small text-muted">{{ $activity['description'] }}</span>
+                                @endif
+                            </div>
+                        @endforeach
                     </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">08.30 - 12.30 &bull; Trekking Awal (Basecamp - Pos 2)</strong>
-                        <span class="small text-muted">Memulai pendakian melewati hutan pinus dan jalur vegetasi asri. Istirahat singkat di setiap pos.</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">12.30 - 13.30 &bull; Istirahat Makan Siang</strong>
-                        <span class="small text-muted">Makan siang bersama dan rehidrasi di shelter peristirahatan pos bayangan.</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">13.30 - 16.30 &bull; Menuju Camp Area &amp; Sunset Spot</strong>
-                        <span class="small text-muted">Tiba di camp ground, mendirikan tenda tim, bersantai menikmati kopi hangat dan pemandangan golden sunset.</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">19.00 - 21.00 &bull; Makan Malam Tim &amp; Istirahat</strong>
-                        <span class="small text-muted">Makan malam menu hangat outdoor, sharing cerita santai, dan istirahat malam.</span>
-                    </div>
-                </div>
-
-                <!-- Day 2 -->
-                <div>
-                    <h6 class="fw-bold text-primary mb-3">
-                        <i class="bi bi-calendar-check me-1"></i> Hari 2: Golden Sunrise Puncak &amp; Kembali ke Basecamp
-                    </h6>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">05.00 - 06.30 &bull; Golden Sunrise Summit</strong>
-                        <span class="small text-muted">Menikmati matahari terbit spektakuler di puncak tertinggi dan samudera awan.</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">06.30 - 08.30 &bull; Sarapan Pagi &amp; Sesi Foto Dokumentasi</strong>
-                        <span class="small text-muted">Sarapan bergizi di camp dan dokumentasi foto kenangan bersama kelompok.</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">08.30 - 09.30 &bull; Packing &amp; Operasi Bersih (Leave No Trace)</strong>
-                        <span class="small text-muted">Merapikan tenda dan membawa kembali seluruh sampah pendakian.</span>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <strong class="text-dark d-block">09.30 - 13.30 &bull; Trekking Turun Menuju Basecamp</strong>
-                        <span class="small text-muted">Tiba di basecamp awal, bersih-bersih, makan siang penutup, dan trip selesai dengan berkesan.</span>
-                    </div>
-                </div>
+                @endforeach
             </div>
 
             <!-- CARD 3: FASILITAS INCLUDE & EXCLUDE -->
@@ -260,24 +271,11 @@
                             <i class="bi bi-check-circle-fill me-1"></i> Sudah Termasuk (Include):
                         </h6>
                         <ul class="list-unstyled mb-0">
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-check2 text-success fw-bold"></i> Pemandu Gunung Resmi (Certified Guide APGI)
-                            </li>
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-check2 text-success fw-bold"></i> Tiket Masuk &amp; Simaksi Resmi Taman Nasional
-                            </li>
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-check2 text-success fw-bold"></i> Tenda Dome Kapasitas 4 (isi 3 orang)
-                            </li>
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-check2 text-success fw-bold"></i> Logistik Makanan Selama Pendakian &amp; Cooking Set
-                            </li>
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-check2 text-success fw-bold"></i> Asuransi Kecelakaan Petualangan Resmi
-                            </li>
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-check2 text-success fw-bold"></i> P3K Standar &amp; Protokol Evakuasi Darurat
-                            </li>
+                            @foreach($includeList as $item)
+                                <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
+                                    <i class="bi bi-check2 text-success fw-bold"></i> {{ $item }}
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
 
@@ -287,18 +285,11 @@
                             <i class="bi bi-x-circle-fill me-1"></i> Tidak Termasuk (Exclude):
                         </h6>
                         <ul class="list-unstyled mb-0">
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-x text-danger fw-bold"></i> Transportasi dari kota asal menuju Meeting Point
-                            </li>
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-x text-danger fw-bold"></i> Perlengkapan pribadi (Sleeping bag, jaket, sepatu)
-                            </li>
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-x text-danger fw-bold"></i> Porter pribadi pengangkut carrier individu
-                            </li>
-                            <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
-                                <i class="bi bi-x text-danger fw-bold"></i> Pengeluaran pribadi dan tips sukarela kru
-                            </li>
+                            @foreach($excludeList as $item)
+                                <li class="small text-secondary mb-2 d-flex align-items-center gap-2">
+                                    <i class="bi bi-x text-danger fw-bold"></i> {{ $item }}
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
                 </div>
@@ -310,36 +301,13 @@
                 <p class="text-muted small mb-3">Siapkan perlengkapan ini dalam carrier/ransel pribadi Anda demi kenyamanan pendakian:</p>
 
                 <div class="row g-2">
-                    <div class="col-sm-6">
-                        <div class="p-2 bg-light rounded-2 small text-secondary">
-                            <i class="bi bi-check-square-fill text-primary me-2"></i> Sepatu / Sandal Gunung beralas grip
+                    @foreach($packingList as $item)
+                        <div class="col-sm-6">
+                            <div class="p-2 bg-light rounded-2 small text-secondary">
+                                <i class="bi bi-check-square-fill text-primary me-2"></i> {{ $item }}
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-2 bg-light rounded-2 small text-secondary">
-                            <i class="bi bi-check-square-fill text-primary me-2"></i> Jaket Gunung (Windproof / Polar)
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-2 bg-light rounded-2 small text-secondary">
-                            <i class="bi bi-check-square-fill text-primary me-2"></i> Jas Hujan / Ponco &amp; Pakaian Ganti
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-2 bg-light rounded-2 small text-secondary">
-                            <i class="bi bi-check-square-fill text-primary me-2"></i> Headlamp / Senter &amp; Baterai Cadangan
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-2 bg-light rounded-2 small text-secondary">
-                            <i class="bi bi-check-square-fill text-primary me-2"></i> Obat-obatan pribadi / inhaler (jika asma)
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-2 bg-light rounded-2 small text-secondary">
-                            <i class="bi bi-check-square-fill text-primary me-2"></i> Botol Minum / Tumbler &amp; Snack Pribadi
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
             @endif
